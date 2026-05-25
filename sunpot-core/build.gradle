@@ -1,0 +1,47 @@
+// Plugins --------------------------------------------------------------------
+apply plugin: 'application'
+apply plugin: 'java-library'
+
+// functions ------------------------------------------------------------------
+def currentOS = org.gradle.internal.os.OperatingSystem.current()
+def platform
+if (currentOS.isWindows()) {
+    platform = 'win'
+} else if (currentOS.isLinux()) {
+    platform = 'linux'
+} else if (currentOS.isMacOsX()) {
+    platform = 'mac'
+}
+
+// Dependencies ---------------------------------------------------------------
+dependencies {
+    api group: 'org.postgresql', name: 'postgresql', version: '42.2.20'
+    api group: 'net.postgis', name: 'postgis-jdbc', version: '2.5.0'
+    api group: 'java3d', name: 'j3d-core', version: '1.5.2'
+    api group: 'java3d', name: 'vecmath', version: '1.5.2'
+    api group: 'java3d', name: 'j3d-core-utils', version: '1.5.2'
+    api group: 'args4j', name: 'args4j', version: '2.33'
+    api group: 'org.jsoup', name: 'jsoup', version: '1.11.3'
+    // api 'org.openjfx:javafx-graphics:11.0.1-ea+1:win'
+    api group: 'javax.xml.bind', name: 'jaxb-api', version: '2.2.4'
+    api group: 'com.sun.xml.bind', name: 'jaxb-impl', version: '2.4.0-b180830.0438'
+    api group: 'com.sun.xml.bind', name: 'jaxb-core', version: '2.3.0.1'
+    // compile "org.openjfx:javafx-base:11:${platform}"
+    api "org.openjfx:javafx-graphics:11:${platform}"
+    // compile "org.openjfx:javafx-controls:11:${platform}"
+    api files('libs/3dcitydb-impexp-plugin-api.jar')
+    api group: 'org.ini4j', name: 'ini4j', version: '0.5.4'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// Tasks ----------------------------------------------------------------------
+// Standalone JAR
+//task standaloneJar(type: OneJar) {
+//    mainClass = 'main.MainCLI'
+//    archiveName = project.name + '-' + project.version + '_standalone.jar'
+//}
+
+// Application config ---------------------------------------------------------
+application {
+    mainClass = 'main.MainCLI'
+}

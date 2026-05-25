@@ -1,0 +1,5 @@
+rootProject.name = 'sunpot'
+
+include 'sunpot-core'
+include 'sunpot-plugin'
+include 'sunpot-texture'

@@ -1,0 +1,135 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        mavenLocal()
+    }
+}
+
+// Plugin ---------------------------------------------------------------------
+plugins {
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+apply from: 'properties.gradle'
+//apply plugin: 'gradle-one-jar'
+apply plugin: 'java-library'
+
+// Functions ------------------------------------------------------------------
+import java.text.SimpleDateFormat
+
+def getBuildDateTime = { ->
+    def date = new Date()
+    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss")
+    // println sdf.format(date)
+    return sdf.format(date)
+}
+
+def branchName = { ->
+    project.providers.exec {
+        commandLine 'git', 'rev-parse', '--abbrev-ref', 'HEAD'
+    }.standardOutput.asText.get().trim()
+}
+
+def commitHash = { ->
+    project.providers.exec {
+        commandLine 'git', 'rev-parse', '--short', '--verify', 'HEAD'
+    }.standardOutput.asText.get().trim()
+}
+
+def tag = { ->
+    project.providers.exec {
+        commandLine 'git', 'describe', '--tags', '--abbrev=0'
+    }.standardOutput.asText.get().trim()
+}
+
+def commitTime = { ->
+    project.providers.exec {
+        commandLine 'git', 'show', '-s', '--format=%cd', '--date=format:%Y-%m-%d_%H-%M-%S', commitHash()
+    }.standardOutput.asText.get().trim()
+}
+
+// Gets the version name from the latest Git tag
+def getVersionName = { ->
+    getBuildDateTime()
+    return commitTime() + '-' + tag() + '-' + commitHash()
+}
+
+// Tasks ----------------------------------------------------------------------
+
+// Project --------------------------------------------------------------------
+allprojects {
+    apply plugin: 'java'
+
+    group = 'de.tum.gis'
+    version = getVersionName()
+}
+
+// Subprojects ----------------------------------------------------------------
+subprojects {
+    java {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+    compileJava.options.encoding = 'UTF-8'
+
+    // Repos
+    repositories {
+        mavenCentral()
+//        maven {
+//            url = 'https://simulation.tudelft.nl/maven/'
+//        }
+        maven {
+            url = 'https://maven.imagej.net/content/repositories/public/'
+        }
+        maven {
+            url = 'https://maven.geotoolkit.org/'
+        }
+        maven {
+            url = 'https://citydb.jfrog.io/artifactory/maven/'
+        }
+    }
+
+    // Jar config ---------------------------------------------------------------
+    jar {
+        manifest {
+            attributes('Implementation-Title': project.name,
+                    'Implementation-Version': project.version,
+                    'Implementation-Vendor': project.vendorName + ', ' + project.vendorOrganisation
+            )
+        }
+    }
+
+    task versionTxt() {
+        def projectName = project.name
+        def vendorNameVal = project.vendorName
+        def vendorOrgVal = project.vendorOrganisation
+        def authorVal = project.author
+        def authorEmailVal = project.authorEmail
+        def buildDateTimeVal = getBuildDateTime()
+        def commitTimeVal = commitTime()
+        def branchNameVal = branchName()
+        def commitHashVal = commitHash()
+        def tagVal = tag()
+
+        doLast {
+            sourceSets.main.output.resourcesDir.mkdirs()
+            new File(sourceSets.main.output.resourcesDir, "version.txt").text = """Project: ${projectName}
+Organization: ${vendorNameVal},  ${vendorOrgVal}
+Author: ${authorVal} [${authorEmailVal}]
+
+-- Build info ---------------------------------
+Build time: ${buildDateTimeVal}
+
+Commit time: ${commitTimeVal}
+Branch: ${branchNameVal}
+Revision: ${commitHashVal}
+Latest tag: ${tagVal}
+
+"""
+        }
+    }
+
+    dependencies {
+        jar { dependsOn versionTxt }
+    }
+}

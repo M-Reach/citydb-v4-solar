@@ -1,0 +1,20 @@
+// Plugins --------------------------------------------------------------------
+apply plugin: 'application'
+apply plugin: 'java-library'
+
+// Dependencies ---------------------------------------------------------------
+dependencies {
+    implementation project(':sunpot-core')
+}
+
+// Tasks ----------------------------------------------------------------------
+// Standalone JAR
+//task standaloneJar(type: OneJar) {
+//  mainClass = 'texture.TextureCLI'
+//  archiveName = project.name + '-TextureCLI-' + project.version + '_standalone.jar'
+//}
+
+// Application config ---------------------------------------------------------
+application {
+    mainClass = 'texture.TextureCLI'
+}

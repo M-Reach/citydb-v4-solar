@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<sunpot:SunPotConfig xmlns:sunpot="http://sunpot.de/">
+    <sunpot:DB-host>1.2.3.4</sunpot:DB-host>
+    <sunpot:DB-port>5432</sunpot:DB-port>
+    <sunpot:DB-dbname>citydb</sunpot:DB-dbname>
+    <sunpot:DB-username>postgres</sunpot:DB-username>
+    <sunpot:DB-password>postgres</sunpot:DB-password>
+    <sunpot:Location-SRID>31468</sunpot:Location-SRID>
+    <sunpot:Location-LAT>1.1</sunpot:Location-LAT>
+    <sunpot:Location-LON>1.2</sunpot:Location-LON>
+    <sunpot:SUN-pointDistance>1.0E8</sunpot:SUN-pointDistance>
+    <sunpot:SUN-year>2021</sunpot:SUN-year>
+    <sunpot:SUN-isLeapYear>false</sunpot:SUN-isLeapYear>
+    <sunpot:SUN-stepDays>1</sunpot:SUN-stepDays>
+    <sunpot:SUN-stepHours>1.0</sunpot:SUN-stepHours>
+    <sunpot:SUN-timezone>2</sunpot:SUN-timezone>
+    <sunpot:HEMISPHERE-pointDistance>1.0E8</sunpot:HEMISPHERE-pointDistance>
+    <sunpot:HEMISPHERE-stepAzimut>0.21</sunpot:HEMISPHERE-stepAzimut>
+    <sunpot:HEMISPHERE-stepZenit>0.15700000524520874</sunpot:HEMISPHERE-stepZenit>
+    <sunpot:HEMISPHERE-stepAngleOffset>0.05</sunpot:HEMISPHERE-stepAngleOffset>
+    <sunpot:POINTGRID-gridPointDistance>200</sunpot:POINTGRID-gridPointDistance>
+    <sunpot:POINTGRID-gridPointOffset>0.1</sunpot:POINTGRID-gridPointOffset>
+    <sunpot:INDEX-Configs>
+        <sunpot:INDEX-Config>
+            <id>1</id>
+            <maxlevels>6</maxlevels>
+            <maxElements>200</maxElements>
+        </sunpot:INDEX-Config>
+        <sunpot:INDEX-Config>
+            <id>0</id>
+            <maxlevels>9</maxlevels>
+            <maxElements>100</maxElements>
+        </sunpot:INDEX-Config>
+    </sunpot:INDEX-Configs>
+    <sunpot:INDEX-Mappings>
+        <sunpot:INDEX-Mappings>
+            <entry>
+                <key>0</key>
+                <value>
+                    <sunpot:ShadowingFeatureTypes>
+                        <sunpot:ShadowingFeatureType>LoD2WallRoof</sunpot:ShadowingFeatureType>
+                        <sunpot:ShadowingFeatureType>TIN</sunpot:ShadowingFeatureType>
+                        <sunpot:ShadowingFeatureType>LoD2SolitaryVegetationObject</sunpot:ShadowingFeatureType>
+                        <sunpot:ShadowingFeatureType>LoD1BldgSolid</sunpot:ShadowingFeatureType>
+                    </sunpot:ShadowingFeatureTypes>
+                </value>
+            </entry>
+            <entry>
+                <key>1</key>
+                <value>
+                    <sunpot:ShadowingFeatureTypes>
+                        <sunpot:ShadowingFeatureType>DGM</sunpot:ShadowingFeatureType>
+                    </sunpot:ShadowingFeatureTypes>
+                </value>
+            </entry>
+        </sunpot:INDEX-Mappings>
+    </sunpot:INDEX-Mappings>
+    <sunpot:INDEX-ReshapeBBox>false</sunpot:INDEX-ReshapeBBox>
+    <sunpot:CALIBRATION-initialTransmissivity>0.3</sunpot:CALIBRATION-initialTransmissivity>
+    <sunpot:CALIBRATION-tolerance>0.1</sunpot:CALIBRATION-tolerance>
+    <sunpot:CALIBRATION-dataSource>CSVNASA</sunpot:CALIBRATION-dataSource>
+    <sunpot:CALIBRATION-csvPath>pathToCSV</sunpot:CALIBRATION-csvPath>
+    <sunpot:TILING-tileLength>100.0</sunpot:TILING-tileLength>
+    <sunpot:TILING-dgmLength>20000.0</sunpot:TILING-dgmLength>
+    <sunpot:CONFIG-readWalls>true</sunpot:CONFIG-readWalls>
+    <sunpot:CONFIG-readRoofs>true</sunpot:CONFIG-readRoofs>
+    <sunpot:CONFIG-writeSurfaces>false</sunpot:CONFIG-writeSurfaces>
+    <sunpot:CONFIG-corePoolSize>4</sunpot:CONFIG-corePoolSize>
+    <sunpot:CONFIG-maxPoolSize>8</sunpot:CONFIG-maxPoolSize>
+    <sunpot:CONFIG-PoolSizeAdaptionStrategy>STEPWISE</sunpot:CONFIG-PoolSizeAdaptionStrategy>
+    <sunpot:CONFIG-queueSize>10</sunpot:CONFIG-queueSize>
+    <sunpot:DEBUG-writeTriangles>false</sunpot:DEBUG-writeTriangles>
+    <sunpot:DEBUG-writeTriangleStats>false</sunpot:DEBUG-writeTriangleStats>
+    <sunpot:CONFIG-testrun>1</sunpot:CONFIG-testrun>
+    <sunpot:LOG-timeStampLog>false</sunpot:LOG-timeStampLog>
+    <sunpot:LOG-LogLevel>info</sunpot:LOG-LogLevel>
+    <sunpot:INTERSECTION-ShadowingFeatures>
+        <sunpot:INTERSECTION-ShadowingFeature type="LoD2WallRoof"/>
+        <sunpot:INTERSECTION-ShadowingFeature type="LoD2BldgMultiSurface"/>
+        <sunpot:INTERSECTION-ShadowingFeature type="LoD2BuildingInstallation"/>
+        <sunpot:INTERSECTION-ShadowingFeature type="LoD2SolitaryVegetationObject"/>
+        <sunpot:INTERSECTION-ShadowingFeature type="LoD2GenericCityObjectBrep"/>
+        <sunpot:INTERSECTION-ShadowingFeature type="LoD1BldgSolid"/>
+        <sunpot:INTERSECTION-ShadowingFeature type="TIN">
+            <sunpot:GMLIDs>
+                <sunpot:GMLID>id1</sunpot:GMLID>
+                <sunpot:GMLID>id</sunpot:GMLID>
+                <sunpot:GMLID>id3</sunpot:GMLID>
+            </sunpot:GMLIDs>
+        </sunpot:INTERSECTION-ShadowingFeature>
+        <sunpot:INTERSECTION-ShadowingFeature type="DGM">
+            <sunpot:GMLIDs>
+                <sunpot:GMLID>dgm_id</sunpot:GMLID>
+                <sunpot:GMLID>dgm_id1</sunpot:GMLID>
+                <sunpot:GMLID>dgm_id3</sunpot:GMLID>
+            </sunpot:GMLIDs>
+        </sunpot:INTERSECTION-ShadowingFeature>
+        <sunpot:INTERSECTION-ShadowingFeature type="Bridge"/>
+    </sunpot:INTERSECTION-ShadowingFeatures>
+    <sunpot:CALC-Features>
+        <sunpot:CALC-Feature>calc_id1</sunpot:CALC-Feature>
+        <sunpot:CALC-Feature>calc_id</sunpot:CALC-Feature>
+        <sunpot:CALC-Feature>calc_id3</sunpot:CALC-Feature>
+    </sunpot:CALC-Features>
+</sunpot:SunPotConfig>

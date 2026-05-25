@@ -1,0 +1,7 @@
+apply plugin: 'java-library'
+
+// Dependencies
+dependencies {
+    compileOnly project(':sunpot-core')
+    compileOnly project(':sunpot-texture')
+}

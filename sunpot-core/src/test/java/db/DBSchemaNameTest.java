@@ -1,0 +1,20 @@
+package db;
+
+import org.junit.Assert;
+import org.junit.Test;
+
+public class DBSchemaNameTest {
+
+    @Test
+    public void randomLowerCaseStringBoundedTest() {
+        int stringLength = 6;
+        String rnd = DBSchemaName.randomLowerCaseStringBounded(stringLength);
+        Assert.assertEquals(stringLength, rnd.length(), 0);
+        Assert.assertFalse(rnd.equals(DBSchemaName.randomLowerCaseStringBounded(stringLength)));
+    }
+
+    @Test
+    public void dbSchemaNameTest() {
+        System.out.println(DBSchemaName.getInstance().dbSchemaName());
+    }
+}

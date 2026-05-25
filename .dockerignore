@@ -1,0 +1,18 @@
+# Folders
+.gradle/
+.idea/
+sunpot-plugin/
+/build
+/out
+/test
+**/build/**/*.csv
+**/SunpotLog*.txt.lck
+**/SunpotLog*.txt
+
+test_settings.ini
+Dockerfile
+sunpot-texture.dockerfile
+.dockerignore
+build.sh
+build-push.sh
+gradlew.bat
