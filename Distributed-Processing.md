@@ -16,8 +16,8 @@ This architecture enables:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                  PostgreSQL + 3DCityDB                   │
-│  (Central coordination database with tile status)         │
+│                  PostgreSQL + 3DCityDB                  │
+│  (Central coordination database with tile status)       │
 └─────────────────────────────────────────────────────────┘
         │                           │                    │
         │                           │                    │
@@ -37,14 +37,14 @@ This architecture enables:
                         │
                         ▼
         ┌─────────────────────────────────┐
-        │   Shared Task Queue (Database)   │
-        │                                  │
-        │  Tiles with status:              │
-        │  • NEW (0)       - Not started   │
-        │  • FAILED (1)    - Retry needed  │
-        │  • PROCESSING(2) - In progress   │
-        │  • DONE (3)      - Completed     │
-        │  • EMPTY (4)     - No data       │
+        │   Shared Task Queue (Database)  │
+        │                                 │
+        │  Tiles with status:             │
+        │  • NEW (0)       - Not started  │
+        │  • FAILED (1)    - Retry needed │
+        │  • PROCESSING(2) - In progress  │
+        │  • DONE (3)      - Completed    │
+        │  • EMPTY (4)     - No data      │
         └─────────────────────────────────┘
 ```
 
@@ -113,11 +113,11 @@ Study Area (e.g., Munich city)
 
 **Database representation** (tiling table):
 ```
-Tile ID │ BBox (x1,y1,x2,y2) │ Status │ Worker Info │ Timestamp
---------|---------------------|--------|-------------|----------
-1       │ [0, 0, 1000, 1000] │ NEW    │ NULL       │ NULL
-2       │ [1000, 0, 2000, 1000]│ NEW    │ NULL       │ NULL
-3       │ [0, 1000, 1000, 2000]│ NEW    │ NULL       │ NULL
+Tile ID │ BBox (x1,y1,x2,y2)   │ Status │ Worker Info │ Timestamp
+--------|----------------------|--------|-------------|----------
+1       │ [0, 0, 1000, 1000]   │ NEW    │ NULL        │ NULL
+2       │ [1000, 0, 2000, 1000]│ NEW    │ NULL        │ NULL
+3       │ [0, 1000, 1000, 2000]│ NEW    │ NULL        │ NULL
 ```
 
 ### 3. Calibration
