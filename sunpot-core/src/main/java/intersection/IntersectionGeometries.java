@@ -259,27 +259,27 @@ public class IntersectionGeometries {
                                 // First triangle point
                                 tmp1 = coordPoint.x + originX;
                                 tmp2 = coordPoint.y + originY;
-                                coordPoint.setX((tmp1));
+                                coordPoint.x = tmp1;
                                 // Translate back to original position (x)
-                                coordPoint.setY((tmp2));
+                                coordPoint.y = tmp2;
                                 // Translate back to original position (y)
                                 // ------------------------------------------------------------
                                 gArray.getCoordinate(3 * i + 1, coordPoint1);
                                 // Second triangle point
                                 tmp1 = coordPoint1.x + originX;
                                 tmp2 = coordPoint1.y + originY;
-                                coordPoint1.setX((tmp1));
+                                coordPoint1.x = tmp1;
                                 // Translate back to original position (x)
-                                coordPoint1.setY((tmp2));
+                                coordPoint1.y = tmp2;
                                 // Translate back to original position (y)
                                 // ------------------------------------------------------------
                                 gArray.getCoordinate(3 * i + 2, coordPoint2);
                                 // Third triangle point
                                 tmp1 = coordPoint2.x + originX;
                                 tmp2 = coordPoint2.y + originY;
-                                coordPoint2.setX((tmp1));
+                                coordPoint2.x = tmp1;
                                 // Translate back to original position (x)
-                                coordPoint2.setY((tmp2));
+                                coordPoint2.y = tmp2;
                                 // Translate back to original position (y)
                                 // ------------------------------------------------------------
                                 // IntersectionGeometry class
@@ -395,27 +395,27 @@ public class IntersectionGeometries {
                                 // First triangle point
                                 tmp1 = coordPoint.x + originX;
                                 tmp2 = coordPoint.y + originY;
-                                coordPoint.setX((tmp1));
+                                coordPoint.x = tmp1;
                                 // Translate back to original position (x)
-                                coordPoint.setY((tmp2));
+                                coordPoint.y = tmp2;
                                 // Translate back to original position (y)
                                 // ------------------------------------------------------------
                                 gArray.getCoordinate(3 * i + 1, coordPoint1);
                                 // Second triangle point
                                 tmp1 = coordPoint1.x + originX;
                                 tmp2 = coordPoint1.y + originY;
-                                coordPoint1.setX((tmp1));
+                                coordPoint1.x = tmp1;
                                 // Translate back to original position (x)
-                                coordPoint1.setY((tmp2));
+                                coordPoint1.y = tmp2;
                                 // Translate back to original position (y)
                                 // ------------------------------------------------------------
                                 gArray.getCoordinate(3 * i + 2, coordPoint2);
                                 // Third triangle point
                                 tmp1 = coordPoint2.x + originX;
                                 tmp2 = coordPoint2.y + originY;
-                                coordPoint2.setX((tmp1));
+                                coordPoint2.x = tmp1;
                                 // Translate back to original position (x)
-                                coordPoint2.setY((tmp2));
+                                coordPoint2.y = tmp2;
                                 // Translate back to original position (y)
                                 // ------------------------------------------------------------
                                 // IntersectionGeometry class

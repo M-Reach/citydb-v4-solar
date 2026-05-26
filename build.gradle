@@ -87,9 +87,11 @@ subprojects {
 //        maven {
 //            url = 'https://simulation.tudelft.nl/maven/'
 //        }
-        maven {
-            url = 'https://maven.imagej.net/content/repositories/public/'
-        }
+//        maven {
+//            url = 'https://maven.imagej.net/content/repositories/public/'
+//        }
+//        Removed: maven.imagej.net is unreachable from Docker build environment.
+//        Java3D artifacts (j3d-core, vecmath, j3d-core-utils) are available on Maven Central (v1.3.1).
         maven {
             url = 'https://maven.geotoolkit.org/'
         }

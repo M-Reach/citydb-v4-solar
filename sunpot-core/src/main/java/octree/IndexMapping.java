@@ -22,7 +22,7 @@ public class IndexMapping {
         this.indexMap = indexMap;
     }
 
-    @XmlElementWrapper(name = "INDEX-Mappings", namespace = "http://sunpot.de/")
+    @XmlElementWrapper(name = "INDEX-Mappings", namespace = "https://github.com/tum-gis/citydb-v4-solar/")
     private Map<Integer, ShadowingFeatureTypeListWrapper> indexMap = new HashMap<>();
 }
 
