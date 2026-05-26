@@ -37,20 +37,29 @@ def commitHash = { ->
 }
 
 def tag = { ->
-    project.providers.exec {
-        commandLine 'git', 'describe', '--tags', '--abbrev=0'
-    }.standardOutput.asText.get().trim()
+    try {
+        def result = project.providers.exec {
+            commandLine 'git', 'describe', '--tags', '--abbrev=0'
+        }.standardOutput.asText.get().trim()
+        return result ?: 'no-tag'
+    } catch (Exception e) {
+        return 'no-tag'
+    }
 }
 
 def commitTime = { ->
-    project.providers.exec {
-        commandLine 'git', 'show', '-s', '--format=%cd', '--date=format:%Y-%m-%d_%H-%M-%S', commitHash()
-    }.standardOutput.asText.get().trim()
+    try {
+        def result = project.providers.exec {
+            commandLine 'git', 'show', '-s', '--format=%cd', '--date=format:%Y-%m-%d_%H-%M-%S', commitHash()
+        }.standardOutput.asText.get().trim()
+        return result ?: getBuildDateTime()
+    } catch (Exception e) {
+        return getBuildDateTime()
+    }
 }
 
 // Gets the version name from the latest Git tag
 def getVersionName = { ->
-    getBuildDateTime()
     return commitTime() + '-' + tag() + '-' + commitHash()
 }
 
