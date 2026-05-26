@@ -28,7 +28,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.EnumSet;
 
-@XmlRootElement(name = "SunPotConfig", namespace = "http://sunpot.de/")
+@XmlRootElement(name = "SunPotConfig")
 @XmlType(propOrder = {"host", "port", "dbname", "username", "password",
   "SRID", "LAT", "LON", "sunPointDistance", "year", "leapYear", "stepDays",
   "stepHours", "timezone", "hemispherePointDistance", "stepAzimut",
@@ -177,158 +177,158 @@ public class SunpotConfig {
     }
 
     // getter -------------------------------------------------------------------
-    @XmlElement(name = "Location-SRID", namespace = "http://sunpot.de/")
+    @XmlElement(name = "Location-SRID")
     public int getSRID() {
         return SRID;
     }
 
-    @XmlElement(name = "Location-LAT", namespace = "http://sunpot.de/")
+    @XmlElement(name = "Location-LAT")
     public double getLAT() {
         return LAT;
     }
 
-    @XmlElement(name = "Location-LON", namespace = "http://sunpot.de/")
+    @XmlElement(name = "Location-LON")
     public double getLON() {
         return LON;
     }
 
-    @XmlElement(name = "DB-host", namespace = "http://sunpot.de/")
+    @XmlElement(name = "DB-host")
     public String getHost() {
         return host;
     }
 
-    @XmlElement(name = "DB-port", namespace = "http://sunpot.de/")
+    @XmlElement(name = "DB-port")
     public int getPort() {
         return port;
     }
 
-    @XmlElement(name = "DB-dbname", namespace = "http://sunpot.de/")
+    @XmlElement(name = "DB-dbname")
     public String getDbname() {
         return dbname;
     }
 
-    @XmlElement(name = "DB-username", namespace = "http://sunpot.de/")
+    @XmlElement(name = "DB-username")
     public String getUsername() {
         return username;
     }
 
-    @XmlElement(name = "DB-password", namespace = "http://sunpot.de/")
+    @XmlElement(name = "DB-password")
     public String getPassword() {
         return password;
     }
 
-    @XmlElement(name = "LOG-timeStampLog", namespace = "http://sunpot.de/")
+    @XmlElement(name = "LOG-timeStampLog")
     public boolean isTimeStampLog() {
         return timeStampLog;
     }
 
-    @XmlElement(name = "LOG-LogLevel", namespace = "http://sunpot.de/")
+    @XmlElement(name = "LOG-LogLevel")
     public LogLevel getLogLevel() {
         return logLevel;
     }
 
-    @XmlElement(name = "SUN-pointDistance", namespace = "http://sunpot.de/")
+    @XmlElement(name = "SUN-pointDistance")
     public double getSunPointDistance() {
         return sunPointDistance;
     }
 
-    @XmlElement(name = "SUN-year", namespace = "http://sunpot.de/")
+    @XmlElement(name = "SUN-year")
     public int getYear() {
         return year;
     }
 
-    @XmlElement(name = "SUN-isLeapYear", namespace = "http://sunpot.de/")
+    @XmlElement(name = "SUN-isLeapYear")
     public boolean isLeapYear() {
         return isLeapYear;
     }
 
-    @XmlElement(name = "SUN-stepDays", namespace = "http://sunpot.de/")
+    @XmlElement(name = "SUN-stepDays")
     public int getStepDays() {
         return stepDays;
     }
 
-    @XmlElement(name = "SUN-stepHours", namespace = "http://sunpot.de/")
+    @XmlElement(name = "SUN-stepHours")
     public float getStepHours() {
         return stepHours;
     }
 
-    @XmlElement(name = "SUN-timezone", namespace = "http://sunpot.de/")
+    @XmlElement(name = "SUN-timezone")
     public int getTimezone() {
         return timezone;
     }
 
-    @XmlElement(name = "HEMISPHERE-pointDistance", namespace = "http://sunpot.de/")
+    @XmlElement(name = "HEMISPHERE-pointDistance")
     public double getHemispherePointDistance() {
         return hemispherePointDistance;
     }
 
-    @XmlElement(name = "HEMISPHERE-stepAzimut", namespace = "http://sunpot.de/")
+    @XmlElement(name = "HEMISPHERE-stepAzimut")
     public float getStepAzimut() {
         return stepAzimut;
     }
 
-    @XmlElement(name = "HEMISPHERE-stepZenit", namespace = "http://sunpot.de/")
+    @XmlElement(name = "HEMISPHERE-stepZenit")
     public double getStepZenit() {
         return stepZenit;
     }
 
-    @XmlElement(name = "HEMISPHERE-stepAngleOffset", namespace = "http://sunpot.de/")
+    @XmlElement(name = "HEMISPHERE-stepAngleOffset")
     public double getAngleOffset() {
         return angleOffset;
     }
 
-    @XmlElement(name = "POINTGRID-gridPointDistance", namespace = "http://sunpot.de/")
+    @XmlElement(name = "POINTGRID-gridPointDistance")
     public int getGridPointDistance() {
         return gridPointDistance;
     }
 
-    @XmlElement(name = "POINTGRID-gridPointOffset", namespace = "http://sunpot.de/")
+    @XmlElement(name = "POINTGRID-gridPointOffset")
     public double getGridPointOffset() {
         return gridPointOffset;
     }
 
-    @XmlElement(name = "CALIBRATION-initialTransmissivity", namespace = "http://sunpot.de/")
+    @XmlElement(name = "CALIBRATION-initialTransmissivity")
     public double getTransmissivityInitialValues() {
         return transmissivityInitialValues;
     }
 
-    @XmlElement(name = "CALIBRATION-tolerance", namespace = "http://sunpot.de/")
+    @XmlElement(name = "CALIBRATION-tolerance")
     public double getTolerancePercent() {
         return tolerancePercent;
     }
 
-    @XmlElement(name = "CALIBRATION-dataSource", namespace = "http://sunpot.de/")
+    @XmlElement(name = "CALIBRATION-dataSource")
     public DataSource getDataSource() {
         return dataSource;
     }
 
-    @XmlElement(name = "CALIBRATION-csvPath", namespace = "http://sunpot.de/")
+    @XmlElement(name = "CALIBRATION-csvPath")
     public String getCsvPath() {
         return csvPath;
     }
 
-    @XmlElement(name = "CONFIG-readWalls", namespace = "http://sunpot.de/")
+    @XmlElement(name = "CONFIG-readWalls")
     public boolean isReadWalls() {
         return readWalls;
     }
 
-    @XmlElement(name = "CONFIG-readRoofs", namespace = "http://sunpot.de/")
+    @XmlElement(name = "CONFIG-readRoofs")
     public boolean isReadRoofs() {
         return readRoofs;
     }
 
-    @XmlElement(name = "INDEX-Mappings", namespace = "http://sunpot.de/")
+    @XmlElement(name = "INDEX-Mappings")
     public IndexMapping getIndexMap() {
         return indexMap;
     }
 
-    @XmlElement(name = "INDEX-ReshapeBBox", namespace = "http://sunpot.de/")
+    @XmlElement(name = "INDEX-ReshapeBBox")
     public boolean isReshapeBBox() {
         return reshapeBBox;
     }
 
-    @XmlElementWrapper(name = "INDEX-Configs", namespace = "http://sunpot.de/")
-    @XmlElement(name = "INDEX-Config", namespace = "http://sunpot.de/")
+    @XmlElementWrapper(name = "INDEX-Configs")
+    @XmlElement(name = "INDEX-Config")
     public ArrayList<OctreeConfig> getIndexConfigList() {
         return indexConfigList;
     }
@@ -362,52 +362,52 @@ public class SunpotConfig {
         }
     }
 
-    @XmlElement(name = "DEBUG-writeTriangles", namespace = "http://sunpot.de/")
+    @XmlElement(name = "DEBUG-writeTriangles")
     public boolean isWriteTriangles() {
         return writeTriangles;
     }
 
-    @XmlElement(name = "CONFIG-writeSurfaces", namespace = "http://sunpot.de/")
+    @XmlElement(name = "CONFIG-writeSurfaces")
     public boolean isWriteSurfaces() {
         return writeSurfaces;
     }
 
-    @XmlElement(name = "DEBUG-writeTriangleStats", namespace = "http://sunpot.de/")
+    @XmlElement(name = "DEBUG-writeTriangleStats")
     public boolean isWriteStats() {
         return writeStats;
     }
 
-    @XmlElement(name = "CONFIG-testrun", namespace = "http://sunpot.de/")
+    @XmlElement(name = "CONFIG-testrun")
     public int getTestrun() {
         return testrun;
     }
 
-    @XmlElement(name = "CONFIG-corePoolSize", namespace = "http://sunpot.de/")
+    @XmlElement(name = "CONFIG-corePoolSize")
     public int getCorePoolSize() {
         return corePoolSize;
     }
 
-    @XmlElement(name = "CONFIG-maxPoolSize", namespace = "http://sunpot.de/")
+    @XmlElement(name = "CONFIG-maxPoolSize")
     public int getMaxPoolSize() {
         return maxPoolSize;
     }
 
-    @XmlElement(name = "CONFIG-PoolSizeAdaptionStrategy", namespace = "http://sunpot.de/")
+    @XmlElement(name = "CONFIG-PoolSizeAdaptionStrategy")
     public PoolSizeAdaptationStrategy getPoolSizeAdaptionStrategy() {
         return poolSizeAdaptionStrategy;
     }
 
-    @XmlElement(name = "CONFIG-queueSize", namespace = "http://sunpot.de/")
+    @XmlElement(name = "CONFIG-queueSize")
     public int getQueueSize() {
         return queueSize;
     }
 
-    @XmlElement(name = "TILING-tileLength", namespace = "http://sunpot.de/")
+    @XmlElement(name = "TILING-tileLength")
     public double getTilelength() {
         return tilelength;
     }
 
-    @XmlElement(name = "TILING-dgmLength", namespace = "http://sunpot.de/")
+    @XmlElement(name = "TILING-dgmLength")
     public double getDgmLength() {
         return dgmLength;
     }
@@ -416,8 +416,8 @@ public class SunpotConfig {
      * Returns a {@link ArrayList} of {@link ShadowingFeature} or
      * <code>null</code>.
      */
-    @XmlElementWrapper(name = "INTERSECTION-ShadowingFeatures", namespace = "http://sunpot.de/")
-    @XmlElement(name = "INTERSECTION-ShadowingFeature", namespace = "http://sunpot.de/")
+    @XmlElementWrapper(name = "INTERSECTION-ShadowingFeatures")
+    @XmlElement(name = "INTERSECTION-ShadowingFeature")
     public ArrayList<ShadowingFeature> getShadowingFeatures() {
         return shadowingFeatures;
     }
@@ -427,8 +427,8 @@ public class SunpotConfig {
      * <code>null</code>. If <code>null</code> or empty, all building features are
      * used.
      */
-    @XmlElementWrapper(name = "CALC-Features", namespace = "http://sunpot.de/")
-    @XmlElement(name = "CALC-Feature", namespace = "http://sunpot.de/")
+    @XmlElementWrapper(name = "CALC-Features")
+    @XmlElement(name = "CALC-Feature")
     public ArrayList<String> getCalcGMLIDs() {
         return calcGMLIDs;
     }

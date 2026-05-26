@@ -71,19 +71,19 @@ sunpot-core [options] [config.xml]
 - `-pw <password>` — Database password (default: postgres)
 
 **Configuration & Execution:**
-- `<config.xml>` — Path to SunPot configuration XML file (positional argument, required unless using `-o`)
+- `<config.xml>` — Path to SunPot configuration XML file (positional argument)
 - `-t <nodeType>` — Node type: `MASTER`, `WORKER` (default: `MASTER`)
 
 **Test Mode:**
 - `-tr <n>` — Perform a test run with n buildings per tile
 
 **Database Cleanup (mutually exclusive):**
-- `-R` — Drop all schemata and quit
-- `-r` — Drop all schemata and run SunPot
+- `-R` — Drop master and worker schemata and genAttribs, then quit
+- `-r` — Drop master and worker schemata and genAttribs, then run SunPot
 - `-Rw` — Drop worker schemata only and quit
 
 **CSV Output:**
-- `-o <path>` — CSV output folder path (runs analysis and exports results)
+- `-o <path>` — CSV output folder path (runs analysis and exports results; mutually exclusive with `-r`, `-R`, `-Rw`)
 - `-e <option>` — CSV export option (requires `-o`):
   - `a` = all results
   - `m` = monthly aggregation
@@ -114,7 +114,7 @@ sunpot-core -R config.xml
 
 ## XML Configuration File
 
-SunPot is configured via an XML file in the namespace `http://sunpot.de/`. See [default_config_full.xml](sunpot-core/src/main/resources/xml/default_config_full.xml) for a complete example.
+SunPot is configured via an XML file in the namespace `https://github.com/tum-gis/citydb-v4-solar/`. See [default_config_full.xml](sunpot-core/src/main/resources/xml/default_config_full.xml) for a complete example.
 
 For a full reference of all configuration elements, their types, allowed values, and defaults, see [Configuration.md](Configuration.md).
 
@@ -346,17 +346,31 @@ sunpot-texture -h localhost -d citydb -y -lb 0 -ub 1500
 ### Build
 ```bash
 cd citydb-v4-solar
-gradle build
+./gradlew build
 ```
 
 ### Install
 ```bash
-gradle installDist
+./gradlew installDist
 ```
 
-Binaries will be available in:
-- `sunpot-core/build/install/sunpot-core/bin/` — Main radiation calculation engine
-- `sunpot-texture/build/install/sunpot-texture/bin/` — Texture generation tool
+This produces runnable distributions in:
+- `sunpot-core/build/install/sunpot-core/` — Main radiation calculation engine
+- `sunpot-texture/build/install/sunpot-texture/` — Texture generation tool
+
+Each distribution contains a `bin/` directory with the launcher scripts and a `lib/` directory with all required JARs. Keep these directories together — the scripts reference `lib/` via a relative path.
+
+### Running the Tools
+
+```bash
+# Run sunpot-core
+./sunpot-core/build/install/sunpot-core/bin/sunpot-core config.xml
+
+# Run sunpot-texture
+./sunpot-texture/build/install/sunpot-texture/bin/sunpot-texture -h localhost -d citydb -y
+```
+
+Alternatively, `cd` into the `bin/` directory and run the scripts directly, or add the `bin/` path to your `PATH` environment variable.
 
 ## Docker Support
 
@@ -383,7 +397,7 @@ docker run citydb-v4-solar:latest sunpot-texture -h localhost -d citydb -y
 ### Build with custom version
 
 ```bash
-docker build -t citydb-v4-solar:latest . --build-arg SUNPOT_VERSION=master
+docker build -t citydb-v4-solar:latest . --build-arg CITYDB_V4_SOLAR_VERSION=master
 ```
 
 ## Authors
@@ -397,11 +411,11 @@ docker build -t citydb-v4-solar:latest . --build-arg SUNPOT_VERSION=master
 
 If you are using the tool in your project or research, please provide a reference to the following paper:
 
-B. Willenborg, M. Sindram, T.H. Kolbe (2017): Applications of 3D City Models for a better understanding of the Built Environment. In: M. Behnisch, G. Meinel (eds): Trends in Spatial Analysis and Modelling, Geotechnologies and the Environment Series, Springer, Heidelberg. [Click here to download a copy](https://mediatum.ub.tum.de/node?id=1348882)
+- **B. Willenborg, M. Sindram, T.H. Kolbe** (2017): Applications of 3D City Models for a better understanding of the Built Environment. In: M. Behnisch, G. Meinel (eds): Trends in Spatial Analysis and Modelling, Geotechnologies and the Environment Series, Springer, Heidelberg. [Click here to download a copy](https://mediatum.ub.tum.de/node?id=1348882)
 
 ## License
 
-SunPot is licensed under the Apache License, Version 2.0.
+CityDB v4 Solar is licensed under the Apache License, Version 2.0.
 See the [LICENSE](LICENSE) file at the project root for the full license text.
 
 You may obtain a copy of the License at:
@@ -417,6 +431,9 @@ Copyright (c) Chair of Geoinformatics, Technical University of Munich (TUM) and 
 - PostGIS: https://postgis.net/
 
 ### Academic Work
+
+The development and testing of the citydb-v4-solar tool was supported by a number of student theses and projects:
+
 - **Wolfgang Zahn** (2015). "Initial experiments on solar potential analysis for 3D city models." Master's Thesis, Technical University of Munich. https://mediatum.ub.tum.de/node?id=1276236
 
 - **Leander Besinger** (2019). "Investigation of the quality of the results of solar potential analyses when comparing against real measurements using pyranometers." Bachelor's Thesis, Technical University of Munich. https://mediatum.ub.tum.de/node?id=1551979
