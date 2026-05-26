@@ -9,6 +9,7 @@ import geometry.surface.SurfaceType;
 import geometry.surface.Surfaces;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 import result.SunPotPointResultSet;
 import result.aggregation.ResultProcessorContext;
@@ -20,6 +21,7 @@ import result.aggregation.svf.SVFSurfaceResultProcessor;
 import java.sql.Connection;
 
 
+@Ignore("Requires PostgreSQL database")
 public class AggregationTest {
 
     // private members ----------------------------------------------------------

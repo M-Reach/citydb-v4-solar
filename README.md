@@ -6,17 +6,17 @@
 
 **CityDB v4 Solar** is a high-performance distributed computing tool that calculates solar radiation and sky view factors for 3D city models. It analyzes building surfaces and terrain to determine direct/diffuse solar radiation (in kWh/m²) and sky view factor (SVF) values, which are essential for urban climate modeling, energy simulations, and environmental analysis.
 
-The tool works on 3D city models represented according to the OGC CityGML 2.0 standard. It directly operates on the 3DCityDB V4, which is an Open Source 3D geodatabase solution containing the city model. Currently, the solar irradiation can only be computed for LOD2 building models with RoofSurface and WallSurface objects (and LOD2 MultiSurface geometries). However, many other city objects like the terrain, trees, other buildings in different LODs can be taken into account as shadow caster objects. 
+The tool works on 3D city models represented according to the [OGC CityGML 2.0 standard](https://docs.ogc.org/is/12-019/12-019.pdf). It directly operates on the [3DCityDB V4](https://3dcitydb-docs.readthedocs.io/en/latest/), which is an Open Source 3D geodatabase solution containing the city model. Currently, the solar irradiation can only be computed for LOD2 building models with RoofSurface and WallSurface objects (and LOD2 MultiSurface geometries). However, many other city objects like the terrain, trees, other buildings in different LODs can be taken into account as shadow caster objects. 
 
 ## What It Does
 
 CityDB v4 Solar performs the following calculations:
 
 - **Solar Radiation Analysis**: Computes direct and diffuse solar radiation for building walls and roofs, broken down by month and annually
-- **Sky View Factor (SVF) Calculation**: Determines the portion of sky visible from each surface point, crucial for urban heat island studies
+- **Sky View Factor (SVF) Calculation**: Determines the portion of sky visible from each surface point, crucial for urban heat island studies or quality of living assessments.
 - **3D Geometry Processing**: Analyzes complex 3D city models to account for shadowing from buildings, vegetation, and terrain (even when the city is located in a mountain region)
 - **Calibration**: Calibrates radiation calculations against NASA climate data using transmissivity parameters
-- **Multi-scale Analysis**: Supports analysis at different scales from city-wide assessments to individual building surfaces
+- **Multi-scale Analysis**: Supports analysis at different scales from individual buildings to city-wide and even region-wide assessments.
 
 ## System Requirements
 
@@ -38,7 +38,7 @@ CityDB v4 Solar performs the following calculations:
 
 ```
 citydb-v4-solar/
-├── sunpot-core/              # Main radiation calculation engine
+├── sunpot-core/             # Main irradiation calculation engine
 │   ├── src/main/java/
 │   │   ├── main/            # Entry point and CLI
 │   │   ├── config/          # Configuration classes
@@ -50,7 +50,6 @@ citydb-v4-solar/
 │   │   └── worker/          # Distributed processing
 │   └── src/main/resources/
 │       └── xml/             # Default configuration templates
-├── sunpot-plugin/           # GUI Plugin (optional)
 ├── sunpot-texture/          # Texture processing module
 └── build.gradle             # Gradle build configuration
 ```
@@ -346,7 +345,7 @@ sunpot-texture -h localhost -d citydb -y -lb 0 -ub 1500
 
 ### Build
 ```bash
-cd sunpot
+cd citydb-v4-solar
 gradle build
 ```
 
@@ -364,37 +363,41 @@ Binaries will be available in:
 A single Dockerfile is provided that packages both `sunpot-core` and `sunpot-texture` in one container. Build and run:
 
 ```bash
-docker build -t sunpot:latest .
+docker build -t citydb-v4-solar:latest .
 ```
 
 ### Running sunpot-core
 
 ```bash
-docker run sunpot:latest sunpot-core -help
-docker run sunpot:latest sunpot-core -h db.example.com -u admin -pw secret123 config.xml
+docker run citydb-v4-solar:latest sunpot-core -help
+docker run citydb-v4-solar:latest sunpot-core -h db.example.com -u admin -pw secret123 config.xml
 ```
 
 ### Running sunpot-texture
 
 ```bash
-docker run sunpot:latest sunpot-texture -help
-docker run sunpot:latest sunpot-texture -h localhost -d citydb -y
+docker run citydb-v4-solar:latest sunpot-texture -help
+docker run citydb-v4-solar:latest sunpot-texture -h localhost -d citydb -y
 ```
 
 ### Build with custom version
 
 ```bash
-docker build -t sunpot:latest . --build-arg SUNPOT_VERSION=master
+docker build -t citydb-v4-solar:latest . --build-arg SUNPOT_VERSION=master
 ```
 
 ## Authors
 
 **Developers:**
-- Bruno Willenborg (formerly at the Chair of Geoinformatics, TUM)
-- Max Sindram (formerly at the Chair of Geoinformatics, TUM)
+- Bruno Willenborg (former research associate at the Chair of Geoinformatics, TUM)
+- Maximilian Sindram (former research associate at the Chair of Geoinformatics, TUM)
 - Thomas H. Kolbe (thomas.kolbe@tum.de)
 
 **Affiliation:** [Chair of Geoinformatics](https://www.asg.ed.tum.de/en/gis/home/), Technical University of Munich (TUM), Germany
+
+If you are using the tool in your project or research, please provide a reference to the following paper:
+
+B. Willenborg, M. Sindram, T.H. Kolbe (2017): Applications of 3D City Models for a better understanding of the Built Environment. In: M. Behnisch, G. Meinel (eds): Trends in Spatial Analysis and Modelling, Geotechnologies and the Environment Series, Springer, Heidelberg. [Click here to download a copy](https://mediatum.ub.tum.de/node?id=1348882)
 
 ## License
 

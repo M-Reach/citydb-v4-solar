@@ -1256,6 +1256,12 @@ public class DBController {
     }
 
     public static String getURL(String host, int port, String dbname) {
+        if (host == null || host.isEmpty()) {
+            host = "localhost";
+        }
+        if (dbname == null || dbname.isEmpty()) {
+            dbname = "citydb";
+        }
         return "jdbc:postgresql://" + host + ":" + port + "/" + dbname;
     }
 

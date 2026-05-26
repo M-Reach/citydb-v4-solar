@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.util.prefs.Preferences;
 
+@Ignore("Requires PostgreSQL database")
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class TileManagerTest {
 

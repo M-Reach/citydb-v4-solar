@@ -12,6 +12,7 @@ import geometry.BBox;
 import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.postgis.PGbox2d;
 import org.postgis.Point;
@@ -23,6 +24,7 @@ import java.sql.Connection;
 import java.util.ArrayList;
 
 
+@Ignore("Requires PostgreSQL database")
 public class IntersectionGeometriesTest {
 
     // private members ----------------------------------------------------------

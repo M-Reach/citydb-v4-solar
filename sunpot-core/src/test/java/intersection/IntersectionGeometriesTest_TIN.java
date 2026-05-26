@@ -9,6 +9,7 @@ import geometry.BBox;
 import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.postgis.PGbox2d;
 import org.postgis.Point;
@@ -18,6 +19,7 @@ import tiling.TileContainer;
 
 import java.sql.Connection;
 
+@Ignore("Requires PostgreSQL database")
 public class IntersectionGeometriesTest_TIN {
 
     // private members ----------------------------------------------------------

@@ -12,6 +12,7 @@ import org.ini4j.IniPreferences;
 import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 import util.TestConstants;
 
@@ -20,6 +21,7 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.util.prefs.Preferences;
 
+@Ignore("Requires PostgreSQL database")
 public class TileContainerTest {
 
     // private members ----------------------------------------------------------

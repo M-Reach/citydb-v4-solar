@@ -5,6 +5,7 @@ import org.ini4j.IniPreferences;
 import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 import util.FilePath;
 import util.TestConstants;
@@ -21,6 +22,7 @@ import java.util.prefs.Preferences;
 
 import static org.junit.Assert.assertTrue;
 
+@Ignore("Requires PostgreSQL database")
 public class DBControllerTest {
 
     // private members ----------------------------------------------------------
