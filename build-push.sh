@@ -16,14 +16,14 @@ fi
 
 echo Tag = "$tag", Version = "$version"
 
-# Unified sunpot image (sunpot-core + sunpot-texture) ------
-image="bsvr.gis.lrg.tum.de/sunpot:$tag"
+# Unified citydb-v4-solar image (sunpot-core + sunpot-texture) ------
+image="bsvr.gis.lrg.tum.de/citydb-v4-solar:$tag"
 
 echo "$image"
 
 DOCKER_BUILDKIT=1 \
 docker build . \
   -t "$image" \
-  --build-arg SUNPOT_VERSION=$version
+  --build-arg CITYDB_V4_SOLAR_VERSION=$version
 
 docker push "$image"

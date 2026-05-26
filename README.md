@@ -1,16 +1,16 @@
-# SunPot - Solar Irradiation and Sky View Factor Calculator
+# CityDB v4 Solar - Solar Irradiation and Sky View Factor Calculator
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
 ## Overview
 
-**SunPot** is a high-performance distributed computing tool that calculates solar radiation and sky view factors for 3D city models. It analyzes building surfaces and terrain to determine direct/diffuse solar radiation (in kWh/m²) and sky view factor (SVF) values, which are essential for urban climate modeling, energy simulations, and environmental analysis.
+**CityDB v4 Solar** is a high-performance distributed computing tool that calculates solar radiation and sky view factors for 3D city models. It analyzes building surfaces and terrain to determine direct/diffuse solar radiation (in kWh/m²) and sky view factor (SVF) values, which are essential for urban climate modeling, energy simulations, and environmental analysis.
 
 The tool works on 3D city models represented according to the OGC CityGML 2.0 standard. It directly operates on the 3DCityDB V4, which is an Open Source 3D geodatabase solution containing the city model. Currently, the solar irradiation can only be computed for LOD2 building models with RoofSurface and WallSurface objects (and LOD2 MultiSurface geometries). However, many other city objects like the terrain, trees, other buildings in different LODs can be taken into account as shadow caster objects. 
 
 ## What It Does
 
-SunPot performs the following calculations:
+CityDB v4 Solar performs the following calculations:
 
 - **Solar Radiation Analysis**: Computes direct and diffuse solar radiation for building walls and roofs, broken down by month and annually
 - **Sky View Factor (SVF) Calculation**: Determines the portion of sky visible from each surface point, crucial for urban heat island studies
@@ -37,7 +37,7 @@ SunPot performs the following calculations:
 ## Project Structure
 
 ```
-sunpot/
+citydb-v4-solar/
 ├── sunpot-core/              # Main radiation calculation engine
 │   ├── src/main/java/
 │   │   ├── main/            # Entry point and CLI

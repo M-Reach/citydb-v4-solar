@@ -1,8 +1,8 @@
-# SunPot Configuration Reference
+# CityDB v4 Solar Configuration Reference
 
 ## Overview
 
-SunPot is configured via an XML file in the namespace `http://sunpot.de/`. The root element is `<sunpot:SunPotConfig>`.
+CityDB v4 Solar is configured via an XML file in the namespace `https://github.com/tum-gis/citydb-v4-solar/`. The root element is `<sunpot:SunPotConfig>`.
 
 This document lists every recognized XML element, its data type, allowed values, default value (when omitted), and purpose.
 
@@ -12,7 +12,7 @@ This document lists every recognized XML element, its data type, allowed values,
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<sunpot:SunPotConfig xmlns:sunpot="http://sunpot.de/">
+<sunpot:SunPotConfig xmlns:sunpot="https://github.com/tum-gis/citydb-v4-solar/">
     <!-- All configuration elements go here -->
 </sunpot:SunPotConfig>
 ```

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #
-# SunPot unified entrypoint — dispatches to sunpot-core or sunpot-texture.
+# CityDB v4 Solar unified entrypoint — dispatches to sunpot-core or sunpot-texture.
 #
 # Usage:
-#   docker run sunpot:latest sunpot-core [options]
-#   docker run sunpot:latest sunpot-texture [options]
+#   docker run citydb-v4-solar:latest sunpot-core [options]
+#   docker run citydb-v4-solar:latest sunpot-texture [options]
 #
 
 set -e
@@ -14,24 +14,24 @@ shift 2>/dev/null || true
 
 case "$TOOL" in
   sunpot-core)
-    exec /sunpot/core/bin/sunpot-core "$@"
+    exec /citydb-v4-solar/core/bin/sunpot-core "$@"
     ;;
   sunpot-texture)
-    exec /sunpot/texture/bin/sunpot-texture "$@"
+    exec /citydb-v4-solar/texture/bin/sunpot-texture "$@"
     ;;
   "")
     echo "Error: No tool specified."
     echo ""
     echo "Usage:"
-    echo "  docker run sunpot:latest sunpot-core [options]"
-    echo "  docker run sunpot:latest sunpot-texture [options]"
+    echo "  docker run citydb-v4-solar:latest sunpot-core [options]"
+    echo "  docker run citydb-v4-solar:latest sunpot-texture [options]"
     echo ""
     echo "Available tools:"
     echo "  sunpot-core      Solar irradiation and sky view factor calculator"
     echo "  sunpot-texture   Texture generation from radiation results"
     echo ""
-    echo "Run 'docker run sunpot:latest sunpot-core -help' for core options."
-    echo "Run 'docker run sunpot:latest sunpot-texture -help' for texture options."
+    echo "Run 'docker run citydb-v4-solar:latest sunpot-core -help' for core options."
+    echo "Run 'docker run citydb-v4-solar:latest sunpot-texture -help' for texture options."
     exit 1
     ;;
   *)

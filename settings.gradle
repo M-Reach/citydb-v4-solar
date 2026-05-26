@@ -1,4 +1,4 @@
-rootProject.name = 'sunpot'
+rootProject.name = 'citydb-v4-solar'
 
 include 'sunpot-core'
 include 'sunpot-texture'

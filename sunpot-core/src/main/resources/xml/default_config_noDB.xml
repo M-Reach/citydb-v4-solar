@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<sunpot:SunPotConfig xmlns:sunpot="http://sunpot.de/">
+<sunpot:SunPotConfig xmlns:sunpot="https://github.com/tum-gis/citydb-v4-solar/">
     <sunpot:Location-SRID>31468</sunpot:Location-SRID>
     <sunpot:Location-LAT>1.1</sunpot:Location-LAT>
     <sunpot:Location-LON>1.2</sunpot:Location-LON>

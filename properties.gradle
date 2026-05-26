@@ -10,9 +10,9 @@ ext {
     vendorWebsiteUrl = 'https://www.gis.bgu.tum.de'
     vendorCopyright = '2013-' + date.format('yyyy')
 
-    // Sunpot
-    sunpotShortNmae = 'Sunpot'
-    sunpotName = 'Solar Potential Analysis for CityGML Semantic 3D City Models'
+    // CityDB v4 Solar
+    sunpotShortNmae = 'CityDB v4 Solar'
+    sunpotName = 'CityDB v4 Solar - Solar Potential Analysis for CityGML Semantic 3D City Models'
     sunpotVersion = ''
     sunpotWebsiteUrl = ''
 

@@ -1,5 +1,5 @@
-@XmlSchema(namespace = "http://sunpot.de/", elementFormDefault = XmlNsForm.QUALIFIED, xmlns = {
-  @XmlNs(prefix = "sunpot", namespaceURI = "http://sunpot.de/")})
+@XmlSchema(namespace = "https://github.com/tum-gis/citydb-v4-solar/", elementFormDefault = XmlNsForm.QUALIFIED, xmlns = {
+  @XmlNs(prefix = "sunpot", namespaceURI = "https://github.com/tum-gis/citydb-v4-solar/")})
 package config;
 
 import javax.xml.bind.annotation.XmlNs;

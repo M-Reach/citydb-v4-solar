@@ -2,7 +2,7 @@
 
 ## Overview
 
-SunPot supports two terrain representations for shadow casting during solar radiation calculations: **TIN** (Triangulated Irregular Network) and **DGM** (Digitales Geländemodell / Digital Ground Model). Both are derived from the same CityGML relief data stored in 3DCityDB, but serve different purposes in the ray-casting pipeline.
+CityDB v4 Solar supports two terrain representations for shadow casting during solar radiation calculations: **TIN** (Triangulated Irregular Network) and **DGM** (Digitales Geländemodell / Digital Ground Model). Both are derived from the same CityGML relief data stored in 3DCityDB, but serve different purposes in the ray-casting pipeline.
 
 ## TIN — High-Resolution Terrain
 

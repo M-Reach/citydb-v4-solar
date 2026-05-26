@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<sunpot:SunPotConfig xmlns:sunpot="http://sunpot.de/">
+<sunpot:SunPotConfig xmlns:sunpot="https://github.com/tum-gis/citydb-v4-solar/">
     <sunpot:DB-host>1.2.3.4</sunpot:DB-host>
     <sunpot:DB-port>5432</sunpot:DB-port>
     <sunpot:DB-dbname>citydb</sunpot:DB-dbname>
