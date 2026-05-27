@@ -43,6 +43,7 @@ CityDB v4 Solar performs the following calculations:
 
 ```
 citydb-v4-solar/
+├── images/                  # Project images and screenshots
 ├── sunpot-core/             # Main irradiation calculation engine
 │   ├── src/main/java/
 │   │   ├── main/            # Entry point and CLI
