@@ -17,7 +17,7 @@ New York City (Manhattan) | Tokyo Central Station Area | TU Munich Main Campus
 
 CityDB v4 Solar performs the following calculations:
 
-- **Solar Radiation Analysis**: Computes direct and diffuse solar radiation for building walls and roofs, broken down by month and annually
+- **Solar Radiation Analysis**: Computes direct and diffuse solar irradiation for building walls and roofs, broken down by month and annually
 - **Sky View Factor (SVF) Calculation**: Determines the portion of sky visible from each surface point, crucial for urban heat island studies or quality of living assessments.
 - **3D Geometry Processing**: Analyzes complex 3D city models to account for shadowing from buildings, vegetation, and terrain (even when the city is located in a mountain region)
 - **Calibration**: Calibrates radiation calculations against NASA climate data using transmissivity parameters
