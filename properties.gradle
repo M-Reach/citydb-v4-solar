@@ -11,12 +11,15 @@ ext {
     vendorCopyright = '2013-' + date.format('yyyy')
 
     // CityDB v4 Solar
-    sunpotShortNmae = 'CityDB v4 Solar'
+    sunpotShortName = 'CityDB v4 Solar'
     sunpotName = 'CityDB v4 Solar - Solar Potential Analysis for CityGML Semantic 3D City Models'
-    sunpotVersion = ''
-    sunpotWebsiteUrl = ''
+    sunpotVersion = '1.0.0'
+    sunpotWebsiteUrl = 'https://github.com/tum-gis/citydb-v4-solar'
 
-    // Contact
-    author = 'Bruno Willenborg'
-    authorEmail = 'b.willenborg@tum.de'
+    // Authors
+    authors = [
+        ['name': 'Bruno Willenborg'],
+        ['name': 'Maximilian Sindram'],
+        ['name': 'Thomas H. Kolbe', 'email': 'thomas.kolbe@tum.de']
+    ]
 }

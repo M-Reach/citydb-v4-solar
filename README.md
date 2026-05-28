@@ -1,5 +1,6 @@
 # CityDB v4 Solar - Solar Irradiation and Sky View Factor Calculator
 
+[![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-green.svg)](https://github.com/tum-gis/citydb-v4-solar/releases/tag/v1.0.0)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
 ## Overview
@@ -403,7 +404,7 @@ docker run citydb-v4-solar:latest sunpot-texture -h localhost -d citydb -y
 ### Build with custom version
 
 ```bash
-docker build -t citydb-v4-solar:latest . --build-arg CITYDB_V4_SOLAR_VERSION=main
+docker build -t citydb-v4-solar:latest . --build-arg CITYDB_V4_SOLAR_VERSION=v1.0.0
 ```
 
 ## Authors

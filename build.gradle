@@ -58,9 +58,19 @@ def commitTime = { ->
     }
 }
 
-// Gets the version name from the latest Git tag
-def getVersionName = { ->
-    return commitTime() + '-' + tag() + '-' + commitHash()
+// Gets the semantic version from properties.gradle.
+// Release builds (Git tag present): clean version, e.g. "1.0.0"
+// Dev builds (no Git tag): version with SNAPSHOT metadata, e.g. "1.0.0-SNAPSHOT.2026-05-27_10-00-00.5ed4993"
+def getProjectVersion = { ->
+    def baseVersion = project.sunpotVersion
+    def tagVal = tag()
+    if (tagVal != 'no-tag') {
+        // Release build — use clean semantic version
+        return baseVersion
+    } else {
+        // Development build — append SNAPSHOT with timestamp and commit hash
+        return baseVersion + '-SNAPSHOT.' + commitTime() + '.' + commitHash()
+    }
 }
 
 // Tasks ----------------------------------------------------------------------
@@ -70,7 +80,7 @@ allprojects {
     apply plugin: 'java'
 
     group = 'de.tum.gis'
-    version = getVersionName()
+    version = getProjectVersion()
 }
 
 // Subprojects ----------------------------------------------------------------
@@ -112,21 +122,33 @@ subprojects {
 
     task versionTxt() {
         def projectName = project.name
+        def projectVersion = project.sunpotVersion
         def vendorNameVal = project.vendorName
         def vendorOrgVal = project.vendorOrganisation
-        def authorVal = project.author
-        def authorEmailVal = project.authorEmail
+        def websiteVal = project.sunpotWebsiteUrl
+        def authorsList = project.authors
         def buildDateTimeVal = getBuildDateTime()
         def commitTimeVal = commitTime()
         def branchNameVal = branchName()
         def commitHashVal = commitHash()
         def tagVal = tag()
+        def resourcesDir = sourceSets.main.output.resourcesDir
 
         doLast {
-            sourceSets.main.output.resourcesDir.mkdirs()
-            new File(sourceSets.main.output.resourcesDir, "version.txt").text = """Project: ${projectName}
-Organization: ${vendorNameVal},  ${vendorOrgVal}
-Author: ${authorVal} [${authorEmailVal}]
+            resourcesDir.mkdirs()
+            StringBuilder authorsStr = new StringBuilder("Authors:\n")
+            for (a in authorsList) {
+                if (a.email) {
+                    authorsStr.append("  - ${a.name} [${a.email}]\n")
+                } else {
+                    authorsStr.append("  - ${a.name}\n")
+                }
+            }
+            new File(resourcesDir, "version.txt").text = """Project: ${projectName}
+Version: ${projectVersion}
+Organization: ${vendorNameVal}, ${vendorOrgVal}
+${authorsStr.toString().replaceAll(/\n$/, '')}
+Website: ${websiteVal}
 
 -- Build info ---------------------------------
 Build time: ${buildDateTimeVal}
