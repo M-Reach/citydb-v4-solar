@@ -45,3 +45,10 @@ dependencies {
 application {
     mainClass = 'main.MainCLI'
 }
+
+// Include default config files in the distribution under config/
+applicationDistribution.into('config') {
+    from 'src/main/resources/xml'
+    include 'default_config_full.xml'
+    include 'default_config_noDB.xml'
+}
