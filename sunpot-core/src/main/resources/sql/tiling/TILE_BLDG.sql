@@ -5,28 +5,20 @@ CREATE TABLE $$$SCHEMA$$$.tile_building (
 );
 
 INSERT INTO	$$$SCHEMA$$$.tile_building
-SELECT DISTINCT ON (ext.building_root_id)
+SELECT DISTINCT
 	  t.id tile_id,
-	  ext.building_root_id building_root_id
+	  b.building_root_id building_root_id
 FROM
 	$$$SCHEMA$$$.tilingbboxes t,
-	(-- Extent per building_root_id
-	SELECT
-		b.building_root_id,
-		ST_Centroid(ST_Extent(sg.geometry)) as center
-	FROM
-		citydb.thematic_surface ts,
-		citydb.surface_geometry sg,
-		citydb.building b
-	WHERE
-		ts.lod2_multi_surface_id = sg.root_id AND
-		b.id = ts.building_id AND
-		sg.geometry IS NOT NULL AND
-		ts.objectclass_id = 35
-	GROUP by
-		b.building_root_id
-	) ext
-WHERE t.surfacegeom && ext.center;
+	citydb.thematic_surface ts,
+	citydb.surface_geometry sg,
+	citydb.building b
+WHERE
+	ts.lod2_multi_surface_id = sg.root_id AND
+	b.id = ts.building_id AND
+	sg.geometry IS NOT NULL AND
+	ts.objectclass_id IN (33, 35) AND
+	t.surfacegeom && ST_Centroid(sg.geometry);
 
 ALTER TABLE $$$SCHEMA$$$.tile_building DROP CONSTRAINT IF EXISTS tile_bulding_pkey;
 ALTER TABLE $$$SCHEMA$$$.tile_building

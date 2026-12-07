@@ -19,11 +19,14 @@ FROM
   surface_geometry sg,
   building b,
   cityobject co,
-  sunpot.tile_building tb
+  sunpot.tile_building tb,
+  $$$SCHEMA$$$.tilingbboxes t
 WHERE
     co.gmlid IN(SELECT UNNEST(calcgmlid))
 	AND sg.parent_id IS NOT NULL
 	AND tb.tile_id = tileid
+	AND t.id = tileid
+	AND t.surfacegeom && ST_Centroid(sg.geometry)
 	AND ts.objectclass_id = 33
 	AND co.id = b.building_root_id
 	AND b.id = ts.building_id
@@ -263,10 +266,13 @@ FROM
   surface_geometry sg,
   building b,
   cityobject co,
-  sunpot.tile_building tb
+  sunpot.tile_building tb,
+  $$$SCHEMA$$$.tilingbboxes t
 WHERE
     sg.parent_id IS NOT NULL
 	AND tb.tile_id = tileid
+	AND t.id = tileid
+	AND t.surfacegeom && ST_Centroid(sg.geometry)
 	AND ts.objectclass_id = 33
 	AND co.id = b.building_root_id
 	AND b.id = ts.building_id

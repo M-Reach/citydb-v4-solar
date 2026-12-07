@@ -32,11 +32,13 @@ public class NumberFormatUtil {
     }
 
     public static double round1digit(double dbl) {
+        if (!Double.isFinite(dbl)) return dbl;
         return new BigDecimal(String.valueOf(dbl))
           .setScale(1, RoundingMode.HALF_UP).doubleValue();
     }
 
     public static double roundndigit(double dbl, int ndigits) {
+        if (!Double.isFinite(dbl)) return dbl;
         return new BigDecimal(String.valueOf(dbl))
           .setScale(ndigits, RoundingMode.HALF_UP).doubleValue();
     }
